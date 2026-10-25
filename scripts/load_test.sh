@@ -4,7 +4,7 @@
 NUM_CALLS=1000
 VERBOSITY=0
 URL="http://localhost:8080"  # Default URL of the load balancer
-WAIT_INTERVAL=1000  # Default wait interval after every 1000 requests
+WAIT_INTERVAL=1000  # Default wait (ms) after every 1000 requests
 
 # Parse command line arguments
 while getopts n:v:u:w: flag
@@ -32,7 +32,7 @@ do
     make_request &
     if (( i % 1000 == 0 )); then
         if [ $WAIT_INTERVAL -gt 0 ]; then
-            sleep $WAIT_INTERVAL  # Wait if WAIT_INTERVAL is greater than 0
+            sleep "$(awk "BEGIN {print $WAIT_INTERVAL / 1000}")"  # WAIT_INTERVAL is in milliseconds
         fi
         wait  # Wait for all background jobs to finish every 1000 requests
     fi

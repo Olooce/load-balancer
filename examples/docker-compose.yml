@@ -1,0 +1,35 @@
+# Run from the repository root:
+#   docker compose -f examples/docker-compose.yml up --build
+# Load balancer: http://localhost:8080  Monitor: http://localhost:9090/monitor
+services:
+  server1:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+      args:
+        TARGET: ./examples/server1
+    environment:
+      PORT: "8081"
+
+  server2:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+      args:
+        TARGET: ./examples/server2
+    environment:
+      PORT: "8082"
+
+  load-balancer:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    command: [ "-config", "/app/configs/compose.yaml" ]
+    volumes:
+      - ./load-balancer.compose.yaml:/app/configs/compose.yaml:ro
+    ports:
+      - "8080:8080"
+      - "9090:9090"
+    depends_on:
+      - server1
+      - server2

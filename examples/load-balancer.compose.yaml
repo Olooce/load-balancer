@@ -1,0 +1,25 @@
+# Configuration used by examples/docker-compose.yml (backends addressed by service name)
+port: 8080
+
+servers:
+  - address: "http://server1:8081"
+    weight: 1
+  - address: "http://server2:8082"
+    weight: 2
+
+load_balancing_algorithm: "weighted_round_robin"
+
+scaling:
+  mode: "horizontal"
+  max_servers: 10
+  min_servers: 1
+
+health_check:
+  enabled: true
+  path: "/health"
+  interval: 5s
+  timeout: 2s
+
+monitor:
+  enabled: true
+  port: 9090

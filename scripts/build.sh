@@ -1,6 +1,9 @@
 #!/bin/bash
+set -e
+
+cd "$(dirname "$0")/.."
 
 echo "Building Load Balancer..."
-cd ./cmd/load-balancer || { echo "Directory not found"; exit 1; }
-go build -o load-balancer
-echo "Build complete."
+mkdir -p bin
+go build -o bin/load-balancer ./cmd/load-balancer
+echo "Build complete: bin/load-balancer"
